@@ -57,15 +57,15 @@ function authErrorMessage(err) {
     case "auth/cancelled-popup-request":
       return "Prijava je otkazana.";
     case "auth/popup-blocked":
-      return "Preglednik je blokirao skočni prozor. Dozvoli popup i pokušaj ponovo.";
+      return "Preglednik je blokirao skocni prozor. Dozvoli popup i pokusaj ponovo.";
     case "auth/unauthorized-domain":
       return "Domena nije dozvoljena. Dodaj je u Firebase → Authentication → Settings → Authorized domains.";
     case "auth/account-exists-with-different-credential":
-      return "Račun s ovim emailom već postoji kod drugog providera. Prijavi se putem Googlea.";
+      return "Racun s ovim emailom vec postoji kod drugog providera. Prijavi se putem Googlea.";
     case "auth/operation-not-allowed":
-      return "Ovaj način prijave nije omogućen u Firebase konzoli.";
+      return "Ovaj nacin prijave nije omogucen u Firebase konzoli.";
     default:
-      return "Greška pri prijavi: " + err.message;
+      return "Greska pri prijavi: " + err.message;
   }
 }
 
@@ -98,7 +98,7 @@ onAuthStateChanged(auth, (user) => {
 function showUser(user) {
   $("user-name").textContent = user.displayName || "Korisnik";
   $("user-email").textContent = user.email || "";
-  $("welcome-name").textContent = (user.displayName || "korisniče").split(" ")[0];
+  $("welcome-name").textContent = (user.displayName || "korisnice").split(" ")[0];
 
   const avatar = $("user-avatar");
   avatar.src = user.photoURL ||
@@ -142,7 +142,7 @@ function listenToProjects(uid) {
     (err) => {
       console.error(err);
       emptyMsg.hidden = false;
-      emptyMsg.textContent = "Greška pri učitavanju projekata: " + err.message;
+      emptyMsg.textContent = "Greska pri ucitavanju projekata: " + err.message;
     }
   );
 }
