@@ -1,79 +1,76 @@
 # Portfolio s Firebase autentifikacijom
 
-3. seminarski rad – Softversko inženjerstvo (4. razred, IT smjer)
+3. seminarski rad iz predmeta Softversko inženjerstvo, 4. razred gimnazije (IT smjer).
 
-Web aplikacija (HTML + CSS + vanilla JavaScript) koja koristi **Firebase Authentication**
-(Google Sign-In, opcionalno Facebook) i **Cloud Firestore**. Portfolio projekata vidljiv je
-i dostupan za uređivanje **samo prijavljenim korisnicima**.
+## Opis projekta
 
-**Live verzija:** `` *(zamijeni nakon deploya)*
+Ovo je web aplikacija u kojoj korisnik pravi svoj portfolio projekata. Aplikacija je napravljena u HTML-u, CSS-u i JavaScriptu (bez frameworka), a koristi Firebase za prijavu korisnika, bazu podataka i hosting.
 
-## Funkcionalnosti
+Na početnoj stranici se korisnik prijavljuje Google računom. Nakon prijave vidi svoje ime, email i sliku, te može dodavati i brisati vlastite projekte. Svaki korisnik vidi samo svoje projekte.
 
-- Početna stranica s gumbom „Prijavi se putem Googlea“
-- Google prijava (`signInWithPopup`) + opcionalna Facebook prijava
-- Prikaz imena, emaila i avatara prijavljenog korisnika
-- Odjava (Sign out)
-- Zaštićeni sadržaj: dodavanje, pregled i brisanje vlastitih projekata (Firestore, real-time)
-- Svaki korisnik vidi samo svoje projekte (Firestore Security Rules)
-- Responzivan dizajn (mobilni uređaji)
+Live verzija: https://tarik1508.github.io/portfolio-firebase/
+
+## Šta aplikacija radi
+
+- prijava putem Google računa (Firebase Authentication)
+- prikaz imena, emaila i slike prijavljenog korisnika
+- odjava
+- dodavanje projekata (naziv, opis, tehnologije, link)
+- pregled i brisanje vlastitih projekata
+- sadržaj portfolija vidljiv je samo prijavljenim korisnicima
+- prilagođen je i za mobilne uređaje
+
+## Korištene tehnologije
+
+- HTML5, CSS3, JavaScript (ES moduli)
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Hosting
 
 ## Struktura projekta
 
 ```
-├── index.html            # struktura stranice
-├── css/style.css         # stilovi + responzivnost
-├── js/
-│   ├── app.js            # logika: auth + Firestore
-│   └── firebase-config.js# Firebase konfiguracija (tvoji podaci)
-├── firestore.rules       # sigurnosna pravila baze
-├── firebase.json         # Firebase Hosting konfiguracija
-└── README.md
+index.html             glavna stranica
+css/style.css          stilovi
+js/app.js              logika aplikacije
+js/firebase-config.js  Firebase konfiguracija
+firestore.rules        pravila za pristup bazi
+firebase.json          postavke za hosting
 ```
 
-## Postavljanje Firebase projekta
+## Kako pokrenuti projekat
 
-1. Otvori [Firebase konzolu](https://console.firebase.google.com) i kreiraj projekat.
-2. **Authentication → Sign-in method** → omogući **Google** (i po želji Facebook – unesi App ID i Secret).
-3. **Authentication → Settings → Authorized domains** → provjeri da su `localhost` i tvoja
-   domena (`*.web.app` / `username.github.io`) dodani.
-4. **Firestore Database → Create database** (production mode), zatim zalijepi pravila iz `firestore.rules`.
-5. **Project settings → Your apps → Web (`</>`)** → kopiraj `firebaseConfig` u `js/firebase-config.js`.
+1. Preuzmi ili kloniraj repozitorij.
+2. U folderu projekta pokreni lokalni server (stranica ne radi ako se `index.html` otvori dvoklikom, jer koristi ES module):
+   ```
+   python -m http.server 5500
+   ```
+3. Otvori `http://localhost:5500` u pregledniku.
 
-## Kako pokrenuti lokalno
+Za prijavu je potrebno da je `localhost` dodan u Authorized domains u Firebase konzoli.
 
-Moduli (`type="module"`) ne rade otvaranjem fajla direktno, potreban je lokalni server:
+## Postavljanje vlastitog Firebase projekta
 
-```bash
+Ako se projekat pokreće s drugim Firebase računom:
 
-python -m http.server 5500
+1. Napravi projekat u [Firebase konzoli](https://console.firebase.google.com).
+2. U dijelu Authentication uključi Google kao način prijave.
+3. Napravi Firestore bazu i u kartici Rules zalijepi sadržaj iz fajla `firestore.rules`.
+4. Dodaj web aplikaciju u projekat i svoje podatke upiši u `js/firebase-config.js`.
 
+## Objava na Firebase Hostingu
 
-npx serve .
 ```
-
-Zatim otvori `http://localhost:5500`.
-
-## Deploy na Firebase Hosting
-
-```bash
 npm install -g firebase-tools
 firebase login
-firebase use --add         
-firebase deploy             
+firebase use --add
+firebase deploy
 ```
 
-## Sigurnost
+## Napomena o sigurnosti
 
-- `apiKey` u `firebaseConfig` nije tajna za web aplikacije; zaštitu podataka osiguravaju
-  Firebase Security Rules.
-- Korisnički tekst se u DOM upisuje preko `textContent` (zaštita od XSS-a).
-- Linkovi se prihvataju samo ako počinju s `http://` ili `https://`.
-
-## Tehnologije
-
-HTML5, CSS3, JavaScript (ES moduli), Firebase Auth, Cloud Firestore, Firebase Hosting.
+`apiKey` u Firebase konfiguraciji nije tajni podatak kod web aplikacija. Podaci su zaštićeni pravilima u `firestore.rules`, koja dozvoljavaju da korisnik čita i mijenja samo svoje projekte.
 
 ## Autor
 
-Tarik Imamovic - Cetvrti dva(IV2)
+Ime Prezime, 4. razred, IT smjer
