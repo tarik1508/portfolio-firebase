@@ -31,8 +31,8 @@ Live verzija: https://tarik1508.github.io/portfolio-firebase/
 
 ```
 index.html             glavna stranica
-css/style.css          stilovi
-js/app.js              logika aplikacije
+style.css              stilovi
+app.js                 logika aplikacije
 js/firebase-config.js  Firebase konfiguracija
 firestore.rules        pravila za pristup bazi
 firebase.json          postavke za hosting
